@@ -1,0 +1,261 @@
+﻿#moni-entry {
+  margin-top: 12px;
+  background: #644575;
+  color: #fff7fc;
+}
+
+#moni-book {
+  --ink: #492d49;
+  --purple: #634378;
+  --hand: "Segoe Print", "Snell Roundhand", "Bradley Hand", cursive;
+  position: fixed;
+  inset: 0;
+  width: min(100%, 480px);
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: #f8dce6;
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+
+#moni-book::backdrop { background: #38243cbb; }
+html:has(#moni-book[open]) { overflow: hidden; }
+
+#moni-book [hidden] { display: none !important; }
+#moni-book header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+  background: #f8dce6;
+}
+#moni-book .mb-exit { margin-left: auto; }
+#moni-book p { color: inherit; line-height: 1.6; }
+#moni-book button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #866691;
+  border-radius: 12px;
+  background: #fff6f9;
+  color: var(--ink);
+  font: 600 .94rem/1.3 system-ui, sans-serif;
+  letter-spacing: normal;
+  box-shadow: none;
+  animation: none;
+  transform: none;
+}
+#moni-book button::after { content: none; }
+#moni-book button:focus-visible { outline: 3px solid #704487; outline-offset: 3px; }
+#moni-book button:disabled { opacity: .55; cursor: default; }
+
+#moni-book .mb-page {
+  margin: 10px 15px max(25px, env(safe-area-inset-bottom));
+  padding: 28px clamp(17px, 5vw, 29px) 39px;
+  min-height: min(540px, 72dvh);
+  background:
+    linear-gradient(90deg, transparent 15px, #c56a9238 16px 17px, transparent 18px),
+    repeating-linear-gradient(#fff1f6 0 27px, #eabcca 28px 29px);
+  border-radius: 10px 25px 25px 10px;
+  box-shadow: inset 5px 0 #9a7bad38, 3px 4px #eee2ee, 6px 7px #cdb8d8;
+  text-align: center;
+}
+#moni-book .mb-page.mb-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  min-height: min(650px, 78dvh);
+  background:
+    linear-gradient(90deg, #8764a0 0 14px, #f2dafa55 14px 17px, transparent 17px),
+    repeating-linear-gradient(135deg, #d3b5e4 0 3px, #d7bbe8 3px 6px);
+  border: 1px solid #a684b6;
+  border-radius: 12px 34px 34px 12px;
+  box-shadow: inset 4px 0 #ffffff22, 3px 4px #fff1f6, 6px 7px #e3d3eb, 8px 9px #a484b4;
+  transform-origin: left center;
+}
+#moni-book .mb-cover.mb-turning { animation: moni-turn .48s ease-in both; }
+@keyframes moni-turn { to { transform: perspective(850px) rotateY(-65deg); opacity: 0; } }
+
+#moni-book h2, #moni-book h3 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font: 700 clamp(1.8rem, 8vw, 2.65rem)/1.12 var(--hand);
+  letter-spacing: normal;
+}
+#moni-book h2:focus, #moni-book h3:focus { outline: none; }
+#moni-book h3 { font-size: 1.55rem; }
+#moni-book .mb-cover h2 { max-width: 9em; font-size: clamp(2.15rem, 10vw, 3.35rem); }
+#moni-book .mb-sign { font: 700 1.42rem/1.4 var(--hand); }
+#moni-book .mb-cover .mb-sign { margin: 27px 0 0; }
+#moni-book .mb-tulips { display: block; width: 130px; height: 118px; margin: 0 auto 14px; }
+#moni-book .mb-tab {
+  margin-top: 14px;
+  background: #fff3d7;
+  transform: rotate(-4deg);
+  border-radius: 4px 11px 11px 4px;
+  box-shadow: 2px 3px #65437844;
+}
+#moni-book .mb-next {
+  margin-top: 18px;
+  background: var(--purple);
+  color: #fff7fc;
+}
+#moni-book .mb-row, #moni-book .mb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#moni-book .mb-stage {
+  position: relative;
+  width: min(100%, 275px);
+  height: 147px;
+  margin: 8px auto 15px;
+}
+#moni-book .mb-character { position: absolute; bottom: 0; width: 38%; height: 124px; overflow: visible; }
+#moni-book .mb-left { left: 0; transform: translateX(calc(var(--hug, 0) * 58%)); }
+#moni-book .mb-right { right: 0; transform: translateX(calc(var(--hug, 0) * -58%)); }
+#moni-book .mb-running { --hug: 1; }
+#moni-book .mb-running .mb-character { transition: transform .6s cubic-bezier(.35,.2,.45,1.1); animation: moni-hop .2s ease-in-out 3 alternate; }
+@keyframes moni-hop { to { bottom: 10px; } }
+#moni-book .mb-pinch { visibility: hidden; }
+#moni-book .mb-tiny .mb-pinch { visibility: visible; animation: moni-pinch .35s ease-out; transform-origin: center; }
+@keyframes moni-pinch { from { scale: .6; opacity: .2; } }
+#moni-book .mb-reply { min-height: 1.55em; margin: 0 0 14px; font: 700 1.35rem var(--hand); }
+
+#moni-book .mb-envelopes { display: grid; gap: 13px; }
+#moni-book .mb-note-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  background: #ead5f0;
+  text-align: left;
+}
+#moni-book .mb-note-icon { flex: 0 0 42px; width: 42px; }
+#moni-book .mb-note, #moni-book .mb-letter {
+  padding: 19px;
+  background: #fff9f3;
+  border: 1px solid #d9aebe;
+  border-radius: 3px;
+  box-shadow: 3px 4px #9e71842b;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#moni-book .mb-note { margin-top: 16px; animation: moni-unfold .32s ease-out both; transform-origin: top; }
+@keyframes moni-unfold { from { transform: perspective(600px) rotateX(-50deg); opacity: .35; } }
+
+#moni-book .mb-polaroid {
+  position: relative;
+  margin: 28px 4px 18px;
+  padding: 12px 12px 16px;
+  background: #fffdf4;
+  box-shadow: 2px 5px 9px #72516d45;
+  transform: rotate(-2deg);
+  touch-action: pan-y;
+  user-select: none;
+}
+#moni-book .mb-polaroid::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: calc(50% - 38px);
+  width: 76px;
+  height: 23px;
+  transform: rotate(5deg);
+  background: #e9c888ae;
+}
+#moni-book .mb-picture { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #eadcee; overflow: hidden; }
+#moni-book .mb-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#moni-book .mb-picture svg { width: 72%; height: 88%; }
+#moni-book figcaption { padding-top: 12px; overflow-wrap: anywhere; }
+#moni-book .mb-count { min-width: 3.25em; font-variant-numeric: tabular-nums; }
+
+#moni-book .mb-sealed {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 270px);
+  min-height: 147px;
+  margin: 53px auto 23px;
+  padding-top: 30px;
+  overflow: visible;
+  border-color: #6e4984;
+  background: linear-gradient(30deg, #8258a0 49.5%, transparent 50%), linear-gradient(-30deg, #80569e 49.5%, #966db1 50%);
+  color: #fff;
+  perspective: 550px;
+}
+#moni-book .mb-sealed::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 72%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 11px 11px 0 0;
+  background: #ad83c6;
+  transform-origin: top;
+  transition: transform .42s ease-in-out;
+}
+#moni-book .mb-sealed[aria-expanded="true"]::before { transform: rotateX(165deg); }
+#moni-book .mb-sealed[aria-expanded="true"] { opacity: 1; }
+#moni-book .mb-seal { color: #fff6f9; font-size: 1.7rem; }
+#moni-book .mb-letter { animation: moni-slide .55s ease-out both; }
+@keyframes moni-slide { from { transform: translateY(-65px); opacity: 0; } }
+#moni-book .mb-letter p { white-space: pre-wrap; }
+
+#moni-book .mb-hold { position: relative; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+#moni-book .mb-hold::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: #a06ab0;
+  transform: scaleX(var(--hug, 0));
+  transform-origin: left;
+}
+#moni-book .mb-floating {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  color: #fff;
+  font: 26px/1 Georgia, serif;
+  text-shadow: 0 0 4px #75456d, 0 0 9px #996592;
+  pointer-events: none;
+  animation: moni-float .95s var(--delay) ease-out both;
+}
+@keyframes moni-float {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.45); }
+  25% { opacity: 1; }
+  76% { opacity: 1; transform: translate(var(--drift), -88px) scale(1); }
+  100% { opacity: 0; transform: translate(var(--drift), -108px) scale(1.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #moni-book *, #moni-book *::before { animation: none !important; transition: none !important; }
+  #moni-book .mb-floating { transform: translate(var(--drift), -65px); }
+}
+
+#moni-book .mb-white-heart { display: inline-block; animation: moni-heartbeat 1.8s ease-in-out infinite; }
+@keyframes moni-heartbeat {
+  0%, 16%, 34%, 100% { transform: scale(1); }
+  8% { transform: scale(1.23); }
+  24% { transform: scale(1.13); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #moni-book .mb-white-heart { animation: none; }
+}
